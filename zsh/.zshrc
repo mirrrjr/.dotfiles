@@ -177,9 +177,9 @@ alias spsql='sudo systemctl start postgresql'
 alias dfs='cd /home/mirrrjr/Documents/configs/dotfiles'
 
 # tmux
-if command -v tmux &>/dev/null && [ -z "$TMUX" ]; then
-	tmux attach-session -t default || tmux new-session -s default
-fi
+# if command -v tmux &>/dev/null && [ -z "$TMUX" ]; then
+#	tmux attach-session -t default || tmux new-session -s default
+# fi
 
 # NVM
 export NVM_DIR="$HOME/.nvm"
