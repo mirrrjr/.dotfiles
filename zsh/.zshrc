@@ -174,12 +174,14 @@ alias smysql='sudo systemctl start mysql'
 alias smdb='sudo systemctl start mariadb'
 alias spsql='sudo systemctl start postgresql'
 
+alias book='rustup doc --book'
+
 alias dfs='cd /home/mirrrjr/Documents/configs/dotfiles'
 
 # tmux
-# if command -v tmux &>/dev/null && [ -z "$TMUX" ]; then
-#	tmux attach-session -t default || tmux new-session -s default
-# fi
+if command -v tmux &>/dev/null && [ -z "$TMUX" ]; then
+    tmux attach-session -t default || tmux new-session -s default
+fi
 
 # NVM
 export NVM_DIR="$HOME/.nvm"
@@ -219,8 +221,11 @@ export PATH=/home/mirjr/.opencode/bin:$PATH
 
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/.config/composer/vendor/bin:$PATH"
+source $HOME/.config/laravel-cli/env.sh
 export XDG_DATA_DIRS="$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share"
 
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+
+. "$HOME/.config/laravel-cli/env.sh"
