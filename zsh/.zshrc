@@ -176,7 +176,7 @@ alias spsql='sudo systemctl start postgresql'
 
 alias book='rustup doc --book'
 
-alias dfs='cd /home/mirrrjr/Documents/configs/dotfiles'
+alias dfs='cd /home/mirrr/Documents/configs/dotfiles'
 
 # tmux
 if command -v tmux &>/dev/null && [ -z "$TMUX" ]; then
