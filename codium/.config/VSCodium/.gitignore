@@ -1,0 +1,14 @@
+# Hammasini e'tiborsiz qoldirish
+*
+
+# Saqlanadigan fayllar
+!.gitignore
+!extensions.txt
+
+# User papkasi: faqat kerakli fayllar
+!User/
+User/*
+!User/settings.json
+!User/keybindings.json
+!User/snippets/
+!User/snippets/**
