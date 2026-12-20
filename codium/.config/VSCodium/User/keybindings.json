@@ -144,7 +144,7 @@
   },
   // Multi-cursor: bir xil so'zni keyingi uchrashuviga qo'shish
   {
-    "key": "g l",
+    "key": "space n",
     "command": "editor.action.addSelectionToNextFindMatch",
     "when": "(vim.mode == 'Normal' || vim.mode == 'Visual') && editorTextFocus"
   },
