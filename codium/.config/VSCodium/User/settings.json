@@ -2,7 +2,7 @@
   // ============================================
   // WINDOW & LAYOUT
   // ============================================
-  "window.titleBarStyle": "custom",
+  "window.titleBarStyle": "native",
   "window.title": "${dirty}${activeEditorShort}",
   "window.menuBarVisibility": "toggle",
   "workbench.startupEditor": "none",
@@ -13,7 +13,7 @@
   "workbench.navigationControl.enabled": false,
   "workbench.colorTheme": "Catppuccin Mocha",
   "workbench.preferredHighContrastColorTheme": "Light Modern",
-  "workbench.iconTheme": "vscode-modern-icons",
+  "workbench.iconTheme": "catppuccin-mocha",
   "workbench.productIconTheme": "Default",
   "workbench.settings.showAISearchToggle": false,
   "workbench.statusBar.visible": false,
