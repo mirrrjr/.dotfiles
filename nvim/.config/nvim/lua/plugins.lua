@@ -15,6 +15,7 @@ vim.pack.add({
 	{ src = "https://github.com/folke/snacks.nvim" },
 	{ src = "https://github.com/nvim-lua/plenary.nvim" },
 	{ src = "https://github.com/b0o/SchemaStore.nvim" },
+	{ src = "https://github.com/sphamba/smear-cursor.nvim" },
 })
 
 -- Color theme
