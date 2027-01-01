@@ -1,99 +1,92 @@
+-- lua/lsp_config.lua
+-- 8. LANGUAGE SERVERS (LSP) ------------------------------------------------
+local map = vim.keymap.set
+
+require("mason").setup()
+-- Bir marta ishga tushiring:
+--   :MasonInstall lua-language-server pyright clangd typescript-language-server
+--   :MasonInstall intelephense html-lsp css-lsp json-lsp tailwindcss-language-server
+--   :MasonInstall stylua ruff clang-format prettier
+
+vim.lsp.config("lua_ls", {
+	settings = { Lua = { workspace = { library = { vim.env.VIMRUNTIME } } } },
+})
+
+vim.lsp.enable({
+	"lua_ls", -- Lua
+	"pyright", -- Python
+	"clangd", -- C / C++
+	"ts_ls", -- JavaScript / TypeScript
+	"intelephense", -- PHP (Laravel uchun)
+	"html", -- HTML
+	"cssls", -- CSS
+	"jsonls", -- JSON
+	"tailwindcss", -- Tailwind (faqat Tailwind loyihalarida ishga tushadi)
+})
+
+vim.diagnostic.config({
+	virtual_text = true,
+	severity_sort = true,
+})
+
+-- LSP buferga ulanganda faqat shu buferda ishlaydigan tugmalar
 vim.api.nvim_create_autocmd("LspAttach", {
+	group = vim.api.nvim_create_augroup("UserLspKeymaps", { clear = true }),
 	callback = function(ev)
-		local client = vim.lsp.get_client_by_id(ev.data.client_id)
-		if client and client:supports_method("textDocument/completion") then
-			vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
+		local function opts(desc)
+			return { buffer = ev.buf, desc = desc }
 		end
-		local opts = { buffer = ev.buf }
-		vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
-		vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
+		map("n", "gd", vim.lsp.buf.definition, opts("Go to definition"))
+		map("n", "gr", vim.lsp.buf.references, opts("References"))
+		map("n", "K", vim.lsp.buf.hover, opts("Hover docs"))
+		map("n", "<leader>rn", vim.lsp.buf.rename, opts("Rename symbol"))
+		map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, opts("Code action"))
 	end,
 })
 
-local servers = {
-	lua_ls = {
-		settings = {
-			Lua = {
-				diagnostics = { globals = { "vim" } },
-				workspace = {
-					library = vim.api.nvim_get_runtime_file("", true),
-					checkThirdParty = false,
-				},
-				telemetry = { enable = false },
-			},
-		},
-	},
-	ts_ls = {},
-	intelephense = {
-		settings = {
-			intelephense = {
-				files = { maxSize = 5000000 },
-			},
-		},
-	},
-	rust_analyzer = {
-		settings = {
-			["rust-analyzer"] = {
-				checkOnSave = { command = "clippy" },
-				cargo = { allFeatures = true },
-			},
-		},
-	},
-	html = {},
-	cssls = {
-		settings = {
-			css = { validate = false },
-		},
-	},
-	tailwindcss = {
-		filetypes = { "html", "css", "javascriptreact", "typescriptreact", "blade", "php" },
-		workspace_required = true,
-	},
-	jsonls = {
-		settings = {
-			json = {
-				schemas = require("schemastore").json.schemas(),
-				validate = { enable = true },
-			},
-		},
-	},
-	marksman = {},
-	dockerls = {},
-	yamlls = {
-		settings = {
-			yaml = { schemaStore = { enable = true } },
-		},
-	},
-	sqls = {
-		settings = {
-			sqls = {
-				connections = {
-					{
-						driver = "mysql",
-						dataSourceName = "user:pass@tcp(127.0.0.1:3306)/dbname",
-					},
-				},
-			},
-		},
-	},
-	gopls = {
-		settings = {
-			gopls = {
-				gofumpt = true,
-				staticcheck = true,
-			},
-		},
-	},
-}
+map("n", "<leader>d", vim.diagnostic.open_float, { desc = "Explain error" })
 
-for name, config in pairs(servers) do
-	vim.lsp.config(name, config)
-end
+-- 9. AUTO-COMPLETE (built in) ----------------------------------------------
+vim.o.autocomplete = true
+vim.o.complete = "o,.,w,b"
+vim.o.completeopt = "menuone,noselect,popup,fuzzy"
+vim.o.pumheight = 10
+vim.o.pumborder = "rounded"
 
-local server_names = {}
-for name, _ in pairs(servers) do
-	table.insert(server_names, name)
-end
-vim.lsp.enable(server_names)
+-- 10. FORMATTING -----------------------------------------------------------
+require("conform").setup({
+	formatters_by_ft = {
+		lua = { "stylua" },
+		python = { "ruff_format" },
+		c = { "clang-format" },
+		cpp = { "clang-format" },
+		php = { "pint" },
+		javascript = { "prettier" },
+		typescript = { "prettier" },
+		javascriptreact = { "prettier" },
+		typescriptreact = { "prettier" },
+		html = { "prettier" },
+		css = { "prettier" },
+		json = { "prettier" },
+	},
+	formatters = {
+		-- Laravel Pint: avval loyiha ichidagi vendor/bin/pint ni qidiradi,
+		-- topilmasa global 'pint' ni ishlatadi
+		pint = {
+			command = function(_, ctx)
+				local bin = vim.fs.find("vendor/bin/pint", {
+					upward = true,
+					path = vim.fs.dirname(ctx.filename),
+				})[1]
+				return bin or "pint"
+			end,
+			args = { "$FILENAME" },
+			stdin = false,
+		},
+	},
+	format_on_save = { timeout_ms = 1000, lsp_format = "fallback" },
+})
 
-vim.opt.completeopt = { "menu", "menuone", "noselect" }
+map({ "n", "v" }, "<leader>f", function()
+	require("conform").format({ async = true, lsp_format = "fallback" })
+end, { desc = "Format buffer" })

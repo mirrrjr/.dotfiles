@@ -1,11 +1,5 @@
--- 1. Sozlamalar
-require("core_options")
-
--- 2. Plaginlar (LSP dan oldin yuklanishi kerak)
+-- init.lua for Neovim 0.13 or newer
+require("options")
 require("plugins")
-
--- 3. LSP konfiguratsiyasi
 require("lsp_config")
-
--- 4. Tugmalar
 require("keymaps")

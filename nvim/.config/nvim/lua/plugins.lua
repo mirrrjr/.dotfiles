@@ -1,155 +1,88 @@
--- Paketlarni yuklash
+-- 3. PLUGINS ---------------------------------------------------------------
+local map = vim.keymap.set
+
 vim.pack.add({
-	{ src = "https://github.com/bluz71/vim-moonfly-colors", name = "moonfly" },
-	{ src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
-	{ src = "https://github.com/folke/noice.nvim" },
-	{ src = "https://github.com/rcarriga/nvim-notify" },
-	{ src = "https://github.com/nvim-mini/mini.statusline" },
-	{ src = "https://github.com/MunifTanjim/nui.nvim" },
-	{ src = "https://github.com/neovim/nvim-lspconfig" },
-	{ src = "https://github.com/chomosuke/typst-preview.nvim" },
-	{ src = "https://github.com/stevearc/oil.nvim" },
-	{ src = "https://github.com/nvim-mini/mini.pick" },
-	{ src = "https://github.com/stevearc/conform.nvim" },
-	{ src = "https://github.com/windwp/nvim-autopairs" },
-	{ src = "https://github.com/nvim-telescope/telescope.nvim" },
-	{ src = "https://github.com/folke/snacks.nvim" },
-	{ src = "https://github.com/nvim-lua/plenary.nvim" },
-	{ src = "https://github.com/b0o/SchemaStore.nvim" },
-	{ src = "https://github.com/sphamba/smear-cursor.nvim" },
+	"https://github.com/catppuccin/nvim",
+	"https://github.com/nvim-mini/mini.nvim", -- icons, statusline, pairs, files
+	"https://github.com/folke/which-key.nvim", -- shows your keymaps
+	"https://github.com/ibhagwan/fzf-lua", -- find anything
+	"https://github.com/lewis6991/gitsigns.nvim", -- git signs
+	"https://github.com/nvim-treesitter/nvim-treesitter", -- better highlighting
+	"https://github.com/neovim/nvim-lspconfig", -- language server settings
+	"https://github.com/mason-org/mason.nvim", -- installs language servers
+	"https://github.com/stevearc/conform.nvim", -- format on save
+	"https://github.com/stevearc/oil.nvim",
 })
 
--- Color theme
--- vim.opt.background = "dark"
-vim.cmd([[colorscheme catppuccin-mocha]])
+-- 4. THE LOOK --------------------------------------------------------------
+vim.cmd.colorscheme("catppuccin-mocha")
 
--- Noice & Notify
-require("noice").setup({
-	presets = {
-		bottom_search = true,
-		command_palette = true,
-		long_message_to_split = true,
-	},
-})
-
--- Mini statusline & pick
+require("mini.icons").setup()
 require("mini.statusline").setup()
-require("mini.pick").setup({
-	options = {
-		use_cache = true,
-	},
-})
-
--- Telescope
-require("telescope").setup({
-	defaults = {
-		file_ignore_patterns = {
-			"node_modules",
-			"%.git/",
-			"vendor/",
-		},
-
-		layout_config = {
-			prompt_position = "top",
-		},
-
-		sorting_strategy = "ascending",
-	},
-
-	pickers = {
-		find_files = {
-			hidden = true,
-			no_ignore = true,
-			find_command = {
-				"fd",
-				"--type",
-				"f",
-				"--hidden",
-				"--no-ignore",
-				"--exclude",
-				".git",
-				-- "rg", "--files", "--hidden", "--glob", "!**/.git/*"
-			},
-		},
-	},
-})
-
--- Snacks
-require("snacks").setup({
-	image = { enabled = true },
-	picker = {
-		enabled = true,
-		sources = {
-			files = {
-				hidden = true, -- nuqtali fayl/papkalarni ko'rsatadi
-				ignored = false, -- .gitignore dagilarni yashiradi
-				exclude = { ".git", "node_modules" },
-			},
-			grep = {
-				hidden = true,
-				exclude = { ".git", "node_modules" },
-			},
-		},
-	},
-})
-
--- Oil.nvim sozlamalari
+require("mini.pairs").setup()
+require("mini.surround").setup()
+require("mini.files").setup()
 require("oil").setup({
 	default_file_explorer = true,
 	columns = { "icon" },
 	view_options = { show_hidden = true },
 })
 
--- Conform
-require("conform").setup({
-	formatters_by_ft = {
-		sh = { "shfmt" },
-		bash = { "shfmt" },
-		zsh = { "shfmt" },
-		javascript = { "prettier" },
-		typescript = { "prettier" },
-		javascriptreact = { "prettier" },
-		typescriptreact = { "prettier" },
-		rust = { "rustfmt" },
-		php = { "pint" },
-		blade = { "blade-formatter" },
-		html = { "prettier" },
-		css = { "prettier" },
-		json = { "prettier" },
-		lua = { "stylua" },
-		go = { "gofumpt" }, -- gofmt dan kuchliroq
-		python = { "ruff_format" }, -- black dan tezroq, hamma narsa bir tool
-		sql = { "sqlfmt" },
-	},
-	format_on_save = {
-		async = false,
-		timeout_ms = 500,
-		lsp_fallback = true,
+map("n", "<leader>e", ":Oil<CR>", { desc = "Oil file explorer" })
+
+--map('n', '<leader>e', function()
+--    MiniFiles.open(vim.api.nvim_buf_get_name(0))
+--end, { desc = 'File explorer' })
+
+require("which-key").setup({
+	preset = "helix",
+	spec = {
+		{ "<leader>f", group = "Find" },
+		{ "<leader>g", group = "Git" },
 	},
 })
 
--- Autopairs
-require("nvim-autopairs").setup({})
+-- 5. FINDING THINGS --------------------------------------------------------
+local fzf = require("fzf-lua")
+fzf.setup()
+map("n", "<leader>ff", fzf.files, { desc = "Files" })
+map("n", "<leader>fg", fzf.live_grep, { desc = "Text in project" })
+map("n", "<leader>fb", fzf.buffers, { desc = "Open buffers" })
+map("n", "<leader>fh", fzf.helptags, { desc = "Help" })
+map("n", "<leader>fr", fzf.oldfiles, { desc = "Recent files" })
 
--- Smear cursor
-require("smear_cursor").setup({
-	cursor_color = "#ff4000",
-	particles_enabled = true,
-	stiffness = 0.5,
-	trailing_stiffness = 0.2,
-	trailing_exponent = 5,
-	damping = 0.6,
-	gradient_exponent = 0,
-	gamma = 1,
-	never_draw_over_target = true, -- if you want to actually see under the cursor
-	hide_target_hack = true, -- same
-	particle_spread = 1,
-	particles_per_second = 500,
-	particles_per_length = 50,
-	particle_max_lifetime = 800,
-	particle_max_initial_velocity = 20,
-	particle_velocity_from_cursor = 0.5,
-	particle_damping = 0.15,
-	particle_gravity = -50,
-	min_distance_emit_particles = 0,
+-- 6. GIT -------------------------------------------------------------------
+local gs = require("gitsigns")
+gs.setup()
+map("n", "]h", function()
+	gs.nav_hunk("next")
+end, { desc = "Next change" })
+map("n", "[h", function()
+	gs.nav_hunk("prev")
+end, { desc = "Previous change" })
+map("n", "<leader>gp", gs.preview_hunk, { desc = "Preview change" })
+map("n", "<leader>gb", gs.blame_line, { desc = "Blame line" })
+
+-- 7. BETTER COLORS (tree-sitter) -------------------------------------------
+require("nvim-treesitter").install({
+	"python",
+	"javascript",
+	"html",
+	"css",
+	"bash",
+	"json",
+	"cpp",
+	"rust",
+})
+vim.api.nvim_create_autocmd("FileType", {
+	callback = function(ev)
+		pcall(vim.treesitter.start, ev.buf)
+	end,
+})
+vim.api.nvim_create_autocmd("PackChanged", {
+	callback = function(ev)
+		if ev.data.spec.name == "nvim-treesitter" and ev.data.kind == "update" then
+			vim.cmd("TSUpdate")
+		end
+	end,
 })
