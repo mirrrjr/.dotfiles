@@ -65,6 +65,38 @@ key.set("n", "<Tab>", ":tabn<CR>", opts)
 key.set("n", "<S-Tab>", ":tabp<CR>", opts)
 key.set("n", "<A-S-w>", ":tabclose<CR>", opts)
 
+-- Tab sarlavhalari: faqat fayl nomi
+function _G.MyTabline()
+	local s = ""
+	local current = vim.fn.tabpagenr()
+
+	for i = 1, vim.fn.tabpagenr("$") do
+		local winnr = vim.fn.tabpagewinnr(i)
+		local bufnr = vim.fn.tabpagebuflist(i)[winnr]
+		local name = vim.fn.bufname(bufnr)
+
+		if name == "" then
+			name = "[No Name]"
+		else
+			name = vim.fn.fnamemodify(name, ":t")
+		end
+
+		name = name:gsub("%%", "%%%%")
+
+		if vim.bo[bufnr].modified then
+			name = name .. " +"
+		end
+
+		s = s .. (i == current and "%#TabLineSel#" or "%#TabLine#")
+		s = s .. "%" .. i .. "T " .. i .. ": " .. name .. " "
+	end
+
+	return s .. "%#TabLineFill#%T"
+end
+
+vim.o.showtabline = 2
+vim.o.tabline = "%!v:lua.MyTabline()"
+
 -- Diagnostics
 key.set("n", "<leader>e", vim.diagnostic.open_float, opts) -- kursor turgan qatordagi xatoni ko'rsatadi
 key.set("n", "]d", function()

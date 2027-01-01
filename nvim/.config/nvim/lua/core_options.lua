@@ -6,6 +6,7 @@ o.number = true
 o.relativenumber = true
 o.wrap = false
 o.tabstop = 4
+o.shiftwidth = 4
 o.swapfile = false
 o.cursorline = true
 o.clipboard = "unnamedplus"
