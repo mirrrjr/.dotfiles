@@ -15,7 +15,7 @@ vim.pack.add({
 })
 
 -- 4. THE LOOK --------------------------------------------------------------
-vim.cmd.colorscheme("catppuccin-mocha")
+vim.cmd.colorscheme("catppuccin-latte")
 
 require("mini.icons").setup()
 require("mini.statusline").setup()

@@ -12,15 +12,15 @@ set number
 set relativenumber
 
 " Indentatsiya
-set tabstop=2
-set shiftwidth=2
+set tabstop=4
+set shiftwidth=4
 set expandtab             " tab o'rniga space
 set autoindent
 set smartindent
 
 " UI
 set cursorline            " joriy qatorni ajratish
-set wrap                  " uzun qatorlarni kesib o'tmaslik (false = nowrap)
+set nowrap                  " uzun qatorlarni kesib o'tmaslik (false = nowrap)
 set scrolloff=8           " chekkada 8 qator saqla
 set signcolumn=yes        " gutter (diagnostic uchun)
 set laststatus=2          " statusline har doim ko'rinsin
